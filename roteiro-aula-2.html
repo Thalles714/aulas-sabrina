@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cockpit da Aula 2 — Corridinha (Sabrina)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --surface-input: #0b1220;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(99, 102, 241, 0.14);
+      --primary-soft-border: rgba(99, 102, 241, 0.38);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --success-soft-border: rgba(34, 197, 94, 0.35);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --warning-soft-border: rgba(245, 158, 11, 0.35);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.13);
+      --accent-soft-border: rgba(56, 189, 248, 0.35);
+      --shadow: 0 8px 24px rgba(2, 6, 23, 0.32);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --surface-input: #ffffff;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --primary-soft-border: rgba(79, 70, 229, 0.32);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.1);
+      --success-soft-border: rgba(21, 128, 61, 0.28);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.1);
+      --warning-soft-border: rgba(180, 83, 9, 0.28);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-soft-border: rgba(2, 132, 199, 0.28);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+
+    .container { max-width: 1260px; margin: 0 auto; padding: 20px 18px 40px; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+    .header-card { padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-muted); }
+    .badge-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    .badge-success { background: var(--success-soft); border-color: var(--success-soft-border); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); border-color: var(--warning-soft-border); color: var(--warning); }
+    .badge-accent { background: var(--accent-soft); border-color: var(--accent-soft-border); color: var(--accent); }
+    .badge-student { color: var(--text); }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
+
+    .actions-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 13px; border-radius: 12px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent-soft { background: var(--accent-soft); border-color: var(--accent-soft-border); }
+    .btn-success-soft { background: var(--success-soft); border-color: var(--success-soft-border); color: var(--success); }
+    .btn-sm { padding: 6px 10px; border-radius: 8px; font-size: 12px; }
+    .link-btn { color: var(--accent); }
+
+    .timer-box { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .timer-label { font-size: 12px; color: var(--text-muted); line-height: 1.1; }
+    .timer-value { font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .memory-card { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+    .memory-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .progress-card { min-width: 230px; padding: 12px 14px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .progress-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+    .progress-track { height: 10px; border-radius: 999px; background: var(--surface-input); border: 1px solid var(--border); overflow: hidden; margin-bottom: 6px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
+
+    .three-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .tint-box { padding: 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .tint-box.success { background: var(--success-soft); border-color: var(--success-soft-border); }
+    .tint-box.primary { background: var(--primary-soft); border-color: var(--primary-soft-border); }
+    .tint-box.warning { background: var(--warning-soft); border-color: var(--warning-soft-border); }
+    .tint-box.accent { background: var(--accent-soft); border-color: var(--accent-soft-border); }
+    .tint-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cmd-row { display: flex; gap: 8px; align-items: center; }
+    .cmd-code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; border-radius: 8px; background: var(--surface-input); border: 1px solid var(--border); }
+
+    .phases-section { padding-top: 12px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 9px; }
+    .phases-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .phase-btn { text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; }
+    .phase-btn.active { background: var(--primary-soft); border-color: var(--primary-soft-border); }
+    .phase-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; }
+    .phase-sub { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+    .phase-detail { padding: 10px 14px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); font-size: 12px; }
+
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+    .main-col { display: flex; flex-direction: column; gap: 14px; }
+    .sidebar-col { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+    .filter-bar { padding: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn { padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; border: 1px solid transparent; background: var(--surface-alt); color: var(--text-muted); cursor: pointer; }
+    .tab-btn.active { background: var(--primary); color: var(--primary-fg); }
+
+    details.topic-card { overflow: hidden; }
+    details.topic-card summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; cursor: pointer; user-select: none; }
+    details.topic-card summary::-webkit-details-marker { display: none; }
+    details.topic-card summary:hover { background: var(--surface-alt); }
+    .topic-head { display: flex; align-items: center; gap: 12px; }
+    .topic-letter { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; border: 1px solid var(--primary-soft-border); background: var(--primary-soft); color: var(--primary); }
+    .topic-letter.success { border-color: var(--success-soft-border); background: var(--success-soft); color: var(--success); }
+    .topic-letter.warning { border-color: var(--warning-soft-border); background: var(--warning-soft); color: var(--warning); }
+    .topic-title { margin: 0; font-size: 14px; font-weight: 700; }
+    .topic-desc { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+    .chevron { width: 16px; height: 16px; color: var(--text-muted); transition: transform 0.2s ease; flex-shrink: 0; }
+    details[open] .chevron { transform: rotate(180deg); }
+    .topic-body { padding: 12px 16px 16px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 10px; }
+
+    .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+    .check-item:hover { background: var(--surface-alt); }
+    .check-item input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+    .check-item input:checked + span { text-decoration: line-through; opacity: 0.62; }
+
+    .prompt-box { padding: 12px 14px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .prompt-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; }
+    pre.prompt-code { margin: 0; padding: 11px 12px; border-radius: 10px; background: var(--surface-input); border: 1px solid var(--border); font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+
+    .side-card { padding: 16px; display: flex; flex-direction: column; gap: 11px; }
+    .side-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; margin: 0; }
+    .analogy-item { padding: 9px 12px; border-radius: 11px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .analogy-term { font-size: 12px; font-weight: 700; }
+    .analogy-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .field-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .input, .textarea { width: 100%; padding: 8px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-input); color: var(--text); font-size: 12px; outline: none; }
+    .input:focus, .textarea:focus { border-color: var(--primary); }
+    .textarea { resize: vertical; min-height: 68px; }
+
+    /* MODAL + FOLHA A4 */
+    .pdf-modal { position: fixed; inset: 0; z-index: 90; overflow-y: auto; padding: 20px 14px; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(4px); }
+    .pdf-modal.hidden { display: none; }
+    .pdf-modal-panel { max-width: 880px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 50px rgba(2, 6, 23, 0.45); overflow: hidden; }
+    .pdf-modal-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+    .pdf-modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pdf-include-label { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; cursor: pointer; }
+    .pdf-modal-body { padding: 20px 18px; background: var(--surface-input); }
+
+    .pdf-sheet { max-width: 780px; margin: 0 auto; background: #ffffff; color: #0f172a; border-radius: 14px; border: 1px solid #cbd5e1; overflow: hidden; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.25); }
+    .pdf-sheet a { color: #4338ca; text-decoration: underline; overflow-wrap: anywhere; }
+    .pdf-accent-bar { height: 6px; background: linear-gradient(90deg, #4f46e5, #0ea5e9, #10b981); }
+    .pdf-inner { padding: 24px 26px 22px; display: flex; flex-direction: column; gap: 15px; }
+    .pdf-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; }
+    .pdf-header > div:first-child { flex: 1 1 380px; min-width: 0; }
+    .pdf-pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .pdf-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 12px; font-weight: 700; }
+    .pdf-date { font-size: 12px; color: #64748b; font-weight: 600; }
+    .pdf-title { margin: 0; font-size: 21px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .pdf-subtitle { margin: 4px 0 0; font-size: 13px; color: #475569; }
+    .pdf-tool-badge { padding: 7px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; color: #334155; font-weight: 600; white-space: nowrap; }
+    .pdf-tool-badge strong { color: #4338ca; }
+    .pdf-section { display: flex; flex-direction: column; gap: 8px; }
+    .pdf-section-title { margin: 0; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #4338ca; break-after: avoid; }
+    .pdf-achievements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px; break-inside: avoid; }
+    .pdf-ach-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; font-size: 12px; color: #14532d; line-height: 1.4; }
+    .pdf-ach-icon { width: 15px; height: 15px; color: #16a34a; flex-shrink: 0; margin-top: 1px; }
+    .pdf-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; break-inside: avoid; }
+    .pdf-three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; break-inside: avoid; }
+    .pdf-card-box { padding: 11px 13px; border-radius: 11px; background: #f8fafc; border: 1px solid #e2e8f0; break-inside: avoid; }
+    .pdf-card-box.highlight { background: #eef2ff; border-color: #c7d2fe; }
+    .pdf-card-heading { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+    .pdf-card-text { font-size: 12px; color: #475569; line-height: 1.45; overflow-wrap: anywhere; }
+    .pdf-prompt-card { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; flex-direction: column; gap: 7px; break-inside: avoid; }
+    .pdf-prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pdf-prompt-label { font-size: 12px; font-weight: 700; color: #0f172a; }
+    .pdf-copy-prompt-btn { padding: 4px 10px; border-radius: 8px; border: 1px solid #c7d2fe; background: #eef2ff; color: #4338ca; font-size: 12px; font-weight: 700; cursor: pointer; }
+    pre.pdf-prompt-pre { margin: 0; padding: 10px 12px; border-radius: 9px; background: #ffffff; border: 1px solid #e2e8f0; font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.48; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pdf-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; break-inside: avoid; }
+    .pdf-step { padding: 9px 10px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .pdf-step.done { background: #f0fdf4; border-color: #86efac; }
+    .pdf-step.next { background: #eef2ff; border-color: #a5b4fc; }
+    .pdf-step-title { font-size: 12px; font-weight: 700; color: #0f172a; }
+    .pdf-step-tag { display: inline-block; margin-top: 3px; font-size: 12px; font-weight: 700; color: #475569; }
+    .pdf-step.done .pdf-step-tag { color: #15803d; }
+    .pdf-step.next .pdf-step-tag { color: #4338ca; }
+    .pdf-mission-card { padding: 13px 15px; border-radius: 12px; background: #eef2ff; border: 1px solid #c7d2fe; display: flex; flex-direction: column; gap: 6px; break-inside: avoid; }
+    .pdf-mission-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #1e293b; line-height: 1.45; }
+    .pdf-notes-card { padding: 12px 14px; border-radius: 11px; background: #fffbeb; border: 1px solid #fde68a; break-inside: avoid; }
+    .pdf-notes-body { margin: 4px 0 0; font-size: 12px; color: #334155; white-space: pre-wrap; line-height: 1.5; }
+    .pdf-repo-pill { display: inline-flex; padding: 5px 10px; border-radius: 8px; background: #eef2ff; border: 1px solid #c7d2fe; font-size: 12px; color: #312e81; font-weight: 600; overflow-wrap: anywhere; }
+    .pdf-footer { padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: #64748b; }
+
+    .toast { position: fixed; right: 18px; bottom: 18px; z-index: 99; padding: 9px 14px; border-radius: 12px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 600; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 980px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .sidebar-col { position: static; }
+      .three-cards, .phases-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .three-cards, .phases-grid, .pdf-achievements, .pdf-two-col, .pdf-three-col { grid-template-columns: 1fr; }
+      .pdf-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @page { size: A4; margin: 11mm 12mm; }
+    @media print {
+      body.printing-student-pdf { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      body.printing-student-pdf #cockpit-root,
+      body.printing-student-pdf #toast,
+      body.printing-student-pdf .pdf-modal-toolbar,
+      body.printing-student-pdf .pdf-copy-prompt-btn { display: none !important; }
+      body.printing-student-pdf #pdf-modal { position: static !important; display: block !important; inset: auto !important; padding: 0 !important; background: none !important; backdrop-filter: none !important; overflow: visible !important; }
+      body.printing-student-pdf #pdf-modal-panel { max-width: none !important; width: 100% !important; border: none !important; background: none !important; box-shadow: none !important; overflow: visible !important; }
+      body.printing-student-pdf .pdf-modal-body { padding: 0 !important; background: none !important; }
+      body.printing-student-pdf .pdf-sheet { max-width: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      body.printing-student-pdf .pdf-achievements, body.printing-student-pdf .pdf-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      body.printing-student-pdf .pdf-three-col { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      body.printing-student-pdf .pdf-stepper { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cockpit-root" class="container">
+
+    <header class="card header-card">
+      <div>
+        <div class="badges">
+          <span class="badge badge-primary">AULA 2</span>
+          <span class="badge badge-success">CORRIDINHA</span>
+          <span class="badge">28/12 • 10h</span>
+          <span class="badge badge-student">Aluna: Sabrina</span>
+        </div>
+        <h1>Retomada, Design System &amp; Identidade do Corridinha</h1>
+        <p class="subtitle">1 mês depois da Aula 1 — retome com leveza, dê a cara oficial ao app com Design System real e salve tudo no GitHub.</p>
+      </div>
+
+      <div class="actions-bar">
+        <a href="https://meet.google.com/hqm-nymx-hmc" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Google Meet</a>
+        <a href="https://docs.google.com/spreadsheets/d/1Ykjs6vh4Vf2viZmdFxmC3Kj9RTX0LlIQYn1rTxDiJ_M/edit" target="_blank" rel="noopener noreferrer" class="btn">Sheets</a>
+        <a href="http://localhost:8081" target="_blank" rel="noopener noreferrer" class="btn link-btn">Protótipo ↗</a>
+        <a href="https://mobbin.com/apps/uber-ios-51d7d6f1-1a92-4d18-bb0c-0958f4d14598/d3962942-f984-494a-91bc-1d31f6e974e9/screens" target="_blank" rel="noopener noreferrer" class="btn link-btn">Mobbin ↗</a>
+        <button type="button" class="btn btn-accent-soft open-pdf-modal-btn">PDF da Aluna</button>
+
+        <div class="timer-box">
+          <div>
+            <div class="timer-label">Tempo livre</div>
+            <div id="timer-display" class="timer-value">00:00</div>
+          </div>
+          <button id="timer-toggle" type="button" class="btn btn-sm">Iniciar</button>
+          <button id="timer-reset" type="button" class="btn btn-sm">Zerar</button>
+        </div>
+
+        <button id="theme-toggle" type="button" class="btn">Tema Claro</button>
+      </div>
+    </header>
+
+    <section class="card memory-card">
+      <div class="memory-top">
+        <div>
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 4px;">Cola de Memória Rápida (1 Mês Depois — Projeto Corridinha)</div>
+          <div><strong>Uber × DiDi Daijia:</strong> <em>"Você vai com seu carro. Nosso motorista leva você e seu carro de volta em segurança."</em></div>
+        </div>
+        <div class="progress-card">
+          <div class="progress-row"><span style="color: var(--text-muted); font-weight: 600;">Progresso dos Essenciais</span><strong id="progress-label">0 de 11</strong></div>
+          <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+          <div id="bonus-progress-label" style="font-size: 12px; color: var(--text-muted);">Bônus: 0 de 3 feitos</div>
+        </div>
+      </div>
+
+      <div class="three-cards">
+        <div class="tint-box success">
+          <div class="tint-kicker" style="color: var(--success);">O que JÁ está pronto (19/11)</div>
+          <div>• <strong>5 docs</strong> em <code>docs/</code> (<code>00</code>–<code>04</code> + <code>README.md</code>)</div>
+          <div>• <strong>Protótipo Expo</strong> (<code>mobile/App.tsx</code>, 2.067 linhas)</div>
+          <div>• <strong>Mapa real BR</strong> (<code>BrazilLiveMap.tsx</code>) + <strong>OSRM/PUDO</strong></div>
+          <div>• Garagem, Lei Seca 1-toque, Passageiro/Motorista e <strong>Vistoria 360° + PIN</strong></div>
+        </div>
+
+        <div class="tint-box primary">
+          <div class="tint-kicker" style="color: var(--primary);">O que falta HOJE (Aula 2)</div>
+          <div>• Tour no protótipo + validar <strong>nome e MVP</strong></div>
+          <div>• Criar <strong><code>docs/05-design-system.md</code></strong></div>
+          <div>• Criar <strong><code>mobile/src/theme/tokens.ts</code></strong> e aplicar na Home</div>
+          <div>• Subir pasta raiz no <strong>GitHub (Private)</strong> — sem <code>.git</code> hoje!</div>
+        </div>
+
+        <div class="tint-box warning">
+          <div class="tint-kicker" style="color: var(--warning);">Financeiro &amp; Comando Rápido</div>
+          <div><strong>Lembrete discreto:</strong> na planilha, a <strong>Aula 1 (R$ 150 — 19/11)</strong> ainda está como <code>Pendente</code>. Confirmar sem climão.</div>
+          <div class="cmd-row">
+            <code id="expo-cmd" class="cmd-code">cd "c:\Users\Administrator\Projects\Corridinha\mobile"; npx expo start --web --port 8081</code>
+            <button type="button" id="copy-expo-cmd-btn" class="btn btn-sm">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="phases-section">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
+          <strong style="text-transform: uppercase;">Mapa da Jornada (clique para mostrar à Sabrina)</strong>
+          <span>4 Fases até as lojas</span>
+        </div>
+        <div class="phases-grid">
+          <button type="button" class="phase-btn" data-phase="1">
+            <div class="phase-top"><span>1. Base &amp; Contexto</span><span style="color: var(--success);">Concluída</span></div>
+            <p class="phase-sub">Docs REA + Protótipo Expo</p>
+          </button>
+          <button type="button" class="phase-btn active" data-phase="2">
+            <div class="phase-top"><span>2. Design System &amp; Telas</span><span class="badge badge-primary" style="padding: 2px 8px;">Hoje</span></div>
+            <p class="phase-sub">Tokens, identidade e Home</p>
+          </button>
+          <button type="button" class="phase-btn" data-phase="3">
+            <div class="phase-top"><span>3. Dados &amp; Supabase</span><span style="color: var(--text-muted);">Aulas 3–5</span></div>
+            <p class="phase-sub">Login, carros e corridas reais</p>
+          </button>
+          <button type="button" class="phase-btn" data-phase="4">
+            <div class="phase-top"><span>4. Play &amp; App Store</span><span style="color: var(--text-muted);">Aulas 6–9</span></div>
+            <p class="phase-sub">EAS Build, ícone e aprovação</p>
+          </button>
+        </div>
+        <div id="phase-detail" class="phase-detail"><strong>Fase 2 (Hoje):</strong> Transformar referências do Mobbin em Design System oficial (<code>docs/05-design-system.md</code> + <code>tokens.ts</code>), aplicar na Home do Corridinha e salvar no GitHub.</div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <main class="main-col">
+        <div class="card filter-bar">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-filter="all">Tudo</button>
+            <button type="button" class="tab-btn" data-filter="essential">Essenciais (5)</button>
+            <button type="button" class="tab-btn" data-filter="bonus">Extras / Bônus (3)</button>
+          </div>
+          <button id="reset-checks-btn" type="button" class="btn btn-sm">Resetar marcações</button>
+        </div>
+
+        <div id="essentials-group" style="display: flex; flex-direction: column; gap: 14px;">
+          <details open class="card topic-card">
+            <summary>
+              <div class="topic-head"><span class="topic-letter">A</span><div><h2 class="topic-title">Retomada Leve + Check de Contas</h2><p class="topic-desc">Quebrar o gelo após 1 mês e checar ambiente sem burocracia</p></div></div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="topic-body">
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="a1" data-label="Relembrar lógica da Aula 1 (contexto antes do código)" /><span>Relembrar em 2 min o que foi construído em 19/11: pasta <code>Corridinha</code>, 5 docs de arquitetura (Uber + DiDi Daijia) e o protótipo já rodando.</span></label>
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="a2" data-label="Conferir contas: GitHub, Gemini AI Pro, Antigravity, Expo Go e Mobbin" /><span>Conferir sem cobrança: <strong>GitHub</strong>, <strong>Google Gemini (AI Pro?)</strong>, <strong>Antigravity</strong> no PC, <strong>Expo Go</strong> no celular e prints do <strong>Mobbin</strong>.</span></label>
+              <div class="tint-box warning"><div><strong>Plano B:</strong> se alguma conta não estiver pronta, não gaste a aula inteira em confirmação de e-mail. Crie apenas o GitHub se for rápido e compartilhe sua tela para o Mobbin e o protótipo.</div></div>
+            </div>
+          </details>
+
+          <details open class="card topic-card">
+            <summary>
+              <div class="topic-head"><span class="topic-letter">B</span><div><h2 class="topic-title">Tour no Protótipo Real do Corridinha</h2><p class="topic-desc">Navegar juntos em localhost:8081 e definir o MVP</p></div></div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="topic-body">
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="b1" data-label="Testar Garagem, Lei Seca 1-toque, Motorista e Vistoria 360° + PIN" /><span>Mostrar e clicar juntos: <strong>Garagem do Cliente</strong> → atalho <strong>Lei Seca 1-toque</strong> → modo <strong>Passageiro vs. Motorista</strong> → <strong>Vistoria 360° (5 fotos) + PIN</strong>.</span></label>
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="b2" data-label="Definir nome oficial e prioridades do MVP com a Sabrina" /><span>Validar com ela: <em>(1) Nome oficial fica Corridinha? (2) Qual sensação a marca deve passar? (3) O que é indispensável na v1?</em></span></label>
+              <div class="prompt-box">
+                <div class="prompt-header"><span>Prompt 1 — Retomada / Auditoria rápida (Plano B)</span><button type="button" id="copy-prompt-1" class="btn btn-primary btn-sm">Copiar</button></div>
+                <pre id="prompt-1-text" class="prompt-code">Resuma em no máximo 15 linhas o estado atual da pasta Corridinha: o que já está definido em docs/ e o que já funciona em mobile/. Liste também os 3 próximos passos mais importantes para transformarmos o protótipo em um app real publicável.</pre>
+              </div>
+            </div>
+          </details>
+
+          <details open class="card topic-card">
+            <summary>
+              <div class="topic-head"><span class="topic-letter">C</span><div><h2 class="topic-title">Olho de Designer &amp; Direção Visual</h2><p class="topic-desc">Transformar prints do Mobbin em regras claras de marca</p></div></div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="topic-body">
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="c1" data-label="Analisar referências no Mobbin e as 5 regras de ouro da UI" /><span>Destrinchar no Mobbin as 5 regras de <code>docs/03</code>: <strong>contraste noturno</strong>, <strong>1 cor de destaque</strong>, <strong>números tabulares</strong> (preço/PIN/placa), <strong>botões 56px</strong> e <strong>Bottom Sheets</strong>.</span></label>
+              <div class="tint-box">
+                <strong>Direção visual escolhida pela Sabrina hoje:</strong>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                  <button type="button" class="btn btn-sm style-choice" data-style="Dark Executivo / Noturno">Dark Executivo / Noturno</button>
+                  <button type="button" class="btn btn-sm style-choice" data-style="Claro Minimalista">Claro Minimalista</button>
+                  <button type="button" class="btn btn-sm style-choice" data-style="Híbrido Auto (Dia/Noite)">Híbrido Auto (Dia/Noite)</button>
+                </div>
+              </div>
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="c2" data-label="Escolher paleta principal e direção visual da marca" /><span>Anote na lateral o <strong>nome oficial do app</strong> e a <strong>paleta/cor principal</strong> que ela escolheu (já atualiza o Prompt 2 e o PDF!).</span></label>
+            </div>
+          </details>
+
+          <details open class="card topic-card">
+            <summary>
+              <div class="topic-head"><span class="topic-letter success">D</span><div><h2 class="topic-title">Mão na Massa: Design System Real ("Momento Uau")</h2><p class="topic-desc">Criar 05-design-system.md + tokens.ts e aplicar na Home ao vivo</p></div></div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="topic-body">
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="d1" data-label="Gerar docs/05-design-system.md e mobile/src/theme/tokens.ts" /><span>Gerar <code>docs/05-design-system.md</code> + <code>mobile/src/theme/tokens.ts</code> no Antigravity (deixe <strong>ela</strong> enviar o prompt).</span></label>
+              <div class="prompt-box">
+                <div class="prompt-header"><span>Prompt 2 — Criar Design System &amp; Tokens (dinâmico!)</span><button type="button" id="copy-prompt-2" class="btn btn-primary btn-sm">Copiar</button></div>
+                <pre id="prompt-2-text" class="prompt-code"></pre>
+              </div>
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="d2" data-label="Aplicar tokens na Home sem quebrar mapa nem Vistoria 360°" /><span>Aplicar os novos tokens na tela inicial de <code>mobile/App.tsx</code> e ver a mudança ao vivo sem quebrar o mapa nem a vistoria 360°.</span></label>
+              <div class="prompt-box">
+                <div class="prompt-header"><span>Prompt 3 — Aplicar identidade na Home (limite seguro)</span><button type="button" id="copy-prompt-3" class="btn btn-primary btn-sm">Copiar</button></div>
+                <pre id="prompt-3-text" class="prompt-code">Aplique os tokens de mobile/src/theme/tokens.ts na tela inicial e nos botões/cards principais de mobile/App.tsx para refletir nossa nova identidade visual (incluindo contraste alto para uso noturno).
+Limite seguro: mantenha intacto o mapa BrazilLiveMap.tsx, a busca PUDO, a Garagem do Cliente e o fluxo VEHICLE_INSPECTION (5 fotos + PIN de 4 dígitos). Ao terminar, rode npx tsc --noEmit para confirmar que não há erros.</pre>
+              </div>
+              <div class="tint-box accent"><div><strong>Plano B (erro vermelho no Expo):</strong> copie o aviso e mande no Antigravity: <em>"Corrija esse erro sem desfazer as cores do Design System nem mexer no mapa."</em></div></div>
+            </div>
+          </details>
+
+          <details open class="card topic-card">
+            <summary>
+              <div class="topic-head"><span class="topic-letter">E</span><div><h2 class="topic-title">Backup no GitHub &amp; Tarefa até Aula 3</h2><p class="topic-desc">Subir pasta raiz em repo Private e preparar entrada do Supabase</p></div></div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="topic-body">
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="e1" data-label="Subir pasta Corridinha para repositório Private no GitHub" /><span>Criar repo <strong>Private</strong> no GitHub (lembrar que hoje não há <code>.git</code> na raiz) e fazer o 1º backup seguro sem <code>.env</code> / <code>node_modules</code>.</span></label>
+              <div class="prompt-box">
+                <div class="prompt-header"><span>Prompt 4 — Primeiro commit seguro no GitHub (dinâmico!)</span><button type="button" id="copy-prompt-4" class="btn btn-primary btn-sm">Copiar</button></div>
+                <pre id="prompt-4-text" class="prompt-code"></pre>
+              </div>
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="e2" data-label="Passar tarefa leve para Aula 3 (preparar Supabase)" /><span>Combinar tarefa leve: testar o protótipo no celular, anotar 3 ajustes visuais e listar os dados essenciais que irão para o <strong>Supabase</strong> na Aula 3.</span></label>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                <span style="font-size: 12px; color: var(--text-muted);">Enviar no WhatsApp ao final da aula:</span>
+                <button type="button" id="copy-whatsapp-task-btn" class="btn btn-success-soft">Copiar mensagem da tarefa pro WhatsApp</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div id="bonus-group" style="display: flex; flex-direction: column; gap: 14px; padding-top: 6px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="badge badge-warning">BÔNUS • SE SOBRAR TEMPO</span>
+            <span style="font-size: 12px; color: var(--text-muted);">Apenas se a aula avançar muito rápido.</span>
+          </div>
+
+          <details open class="card topic-card">
+            <summary>
+              <div class="topic-head"><span class="topic-letter warning">+1</span><div><h2 class="topic-title">Refatorar 1 componente de App.tsx</h2><p class="topic-desc">Extrair GarageModal ou InspectionModal para mobile/src/components/</p></div></div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="topic-body"><label class="check-item"><input type="checkbox" class="step-check bonus-check" data-id="x1" data-label="Bônus 1: Extrair 1 modal de App.tsx em componente separado" /><span>Mostrar como quebrar um arquivo grande (2.067 linhas) em peças organizadas e reutilizáveis.</span></label></div>
+          </details>
+
+          <details open class="card topic-card">
+            <summary>
+              <div class="topic-head"><span class="topic-letter warning">+2</span><div><h2 class="topic-title">Testar no celular real (Expo Go)</h2><p class="topic-desc">Usar --tunnel se o Wi-Fi bloquear conexão direta</p></div></div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="topic-body"><label class="check-item"><input type="checkbox" class="step-check bonus-check" data-id="x2" data-label="Bônus 2: Testar protótipo ao vivo no celular da Sabrina via Expo Go" /><span>Rodar <code>npx expo start --tunnel</code> e deixar ela sentir o próprio app rodando na mão.</span></label></div>
+          </details>
+
+          <details open class="card topic-card">
+            <summary>
+              <div class="topic-head"><span class="topic-letter warning">+3</span><div><h2 class="topic-title">Prévia do Banco de Dados (Aula 3 — Supabase)</h2><p class="topic-desc">Olhar as tabelas já desenhadas em docs/04</p></div></div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="topic-body"><label class="check-item"><input type="checkbox" class="step-check bonus-check" data-id="x3" data-label="Bônus 3: Mostrar diagrama ER (USERS, CUSTOMER_VEHICLES, TRIPS)" /><span>Abrir <code>docs/04-technical-and-geo-architecture.md</code> e mostrar <code>USERS</code>, <code>CUSTOMER_VEHICLES</code>, <code>DRIVER_PROFILES</code> e <code>TRIPS</code>.</span></label></div>
+          </details>
+        </div>
+      </main>
+
+      <aside class="sidebar-col">
+        <section class="card side-card">
+          <h2 class="side-title">Dicionário de Analogias (Aula 2)</h2>
+          <div class="analogy-item"><div class="analogy-term">Design System</div><div class="analogy-desc">Manual de identidade (cores, fontes, botões) que evita cada tela parecer de um app diferente.</div></div>
+          <div class="analogy-item"><div class="analogy-term">Design Tokens</div><div class="analogy-desc">As "tintas com nome" (<code>tokens.ts</code>): muda uma cor ali e o app inteiro atualiza sozinho.</div></div>
+          <div class="analogy-item"><div class="analogy-term">Componente</div><div class="analogy-desc">Peça de Lego reutilizável (ex.: botão principal ou card do carro).</div></div>
+          <div class="analogy-item"><div class="analogy-term">Refatorar</div><div class="analogy-desc">Arrumar a cozinha sem mudar o sabor do prato — código limpo que continua funcionando igual.</div></div>
+          <div class="analogy-item"><div class="analogy-term">Bottom Sheet</div><div class="analogy-desc">Gaveta que desliza de baixo sobre o mapa sem esconder onde você está (padrão Uber).</div></div>
+          <div class="analogy-item"><div class="analogy-term">MVP</div><div class="analogy-desc">A menor versão real que já resolve o problema do cliente e pode ir para as lojas.</div></div>
+        </section>
+
+        <section class="card side-card">
+          <div class="side-title">
+            <span>Notas da Aula 2</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              <span class="badge badge-accent" style="padding: 2px 8px;">Atualiza PDF ao vivo</span>
+              <span id="save-indicator" style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Pronto</span>
+            </span>
+          </div>
+
+          <div><label for="app-name-input" class="field-label">Nome oficial do App</label><input id="app-name-input" class="input" type="text" placeholder="Corridinha" /></div>
+          <div><label for="palette-input" class="field-label">Paleta / Cor principal definida</label><input id="palette-input" class="input" type="text" placeholder="Ex.: Preto fosco + Verde esmeralda (#10B981)" /></div>
+          <div><label for="mvp-input" class="field-label">Ajustes e prioridades do MVP</label><textarea id="mvp-input" class="textarea" placeholder="Ex.: 1) Home Lei Seca 1-toque&#10;2) Garagem com câmbio&#10;3) Vistoria 360° + PIN"></textarea></div>
+          <div><label for="github-repo-input" class="field-label">Repositório GitHub (Private)</label><input id="github-repo-input" class="input" type="text" placeholder="Ex.: github.com/sabrina/corridinha" /></div>
+          <div><label for="live-notes-input" class="field-label">Dúvidas / Próximos passos (Aula 3 — Supabase)</label><textarea id="live-notes-input" class="textarea" placeholder="Anote o que ela curtiu, travou ou pediu para a Aula 3..."></textarea></div>
+
+          <button type="button" id="copy-summary-btn" class="btn btn-primary" style="width: 100%; padding: 10px;">Copiar Resumo da Aula 2</button>
+          <button type="button" class="btn btn-accent-soft open-pdf-modal-btn" style="width: 100%; padding: 10px;">Gerar PDF da Aula 2 para Sabrina</button>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div id="pdf-modal" class="pdf-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div id="pdf-modal-panel" class="pdf-modal-panel">
+      <div class="pdf-modal-toolbar">
+        <div>
+          <h2 id="pdf-modal-title" style="margin: 0; font-size: 14px; font-weight: 700;">Prévia do Guia da Aula 2 — Sabrina</h2>
+          <p style="margin: 2px 0 0; font-size: 12px; color: var(--text-muted);">Atualizado automaticamente com tudo o que vocês definiram hoje.</p>
+        </div>
+        <div class="pdf-modal-actions">
+          <label class="pdf-include-label"><input id="pdf-include-notes" type="checkbox" /><span>Incluir anotações da aula</span></label>
+          <button type="button" id="pdf-print-btn" class="btn btn-primary">Salvar como PDF</button>
+          <button type="button" id="pdf-download-html-btn" class="btn">Baixar p/ imprimir (.html)</button>
+          <button type="button" id="pdf-close-btn" class="btn" style="color: var(--text-muted);">Fechar</button>
+        </div>
+      </div>
+      <div class="pdf-modal-body"><article id="student-pdf-paper" class="pdf-sheet"></article></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copiado!</div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'sabrina_aula2_cockpit_offline_v1';
+
+      var PHASE_TEXTS = {
+        '1': '<strong>Fase 1 (Concluída em 19/11):</strong> Arquitetura e contexto completos do Corridinha (5 docs + metodologia REA) e protótipo Expo já rodando localmente.',
+        '2': '<strong>Fase 2 (Hoje — 28/12):</strong> Transformar referências do Mobbin em Design System oficial (<code>docs/05-design-system.md</code> + <code>tokens.ts</code>), aplicar na Home do Corridinha e salvar no GitHub.',
+        '3': '<strong>Fase 3 (Aulas 3–5):</strong> Criar conta no Supabase, transformar o diagrama ER (<code>USERS</code>, <code>CUSTOMER_VEHICLES</code>, <code>TRIPS</code>) em tabelas reais, login e persistência.',
+        '4': '<strong>Fase 4 (Aulas 6–9):</strong> Ícone, splash screen, build EAS (Expo), Google Play Console (US$ 25 taxa única) e Apple Developer (US$ 99/ano).'
+      };
+
+      var state = {
+        checks: {},
+        selectedStyle: 'Dark Executivo / Noturno',
+        activePhase: '2',
+        activeFilter: 'all',
+        theme: 'dark',
+        appName: 'Corridinha',
+        palette: '',
+        mvpPriorities: '',
+        githubRepo: '',
+        notes: ''
+      };
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.checks = parsed.checks || {};
+              state.selectedStyle = parsed.selectedStyle || 'Dark Executivo / Noturno';
+              state.activePhase = parsed.activePhase || '2';
+              state.activeFilter = parsed.activeFilter || 'all';
+              state.theme = parsed.theme || 'dark';
+              state.appName = parsed.appName !== undefined ? parsed.appName : 'Corridinha';
+              state.palette = parsed.palette || '';
+              state.mvpPriorities = parsed.mvpPriorities || '';
+              state.githubRepo = parsed.githubRepo || '';
+              state.notes = parsed.notes || '';
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg || 'Copiado!';
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+      }
+
+      function copyText(text, msg) {
+        function fallback() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(msg || 'Copiado!');
+          } catch (e) { showToast('Não foi possível copiar automaticamente'); }
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () { showToast(msg || 'Copiado!'); }).catch(fallback);
+        } else { fallback(); }
+      }
+
+      function getAppName() { return (state.appName || '').trim() || 'Corridinha'; }
+
+      function getDynamicPrompt2() {
+        var name = getAppName();
+        var pal = (state.palette || '').trim() || '[DEFINIR COR PRINCIPAL E ACENTO]';
+        return (
+          'Com base em docs/03-ux-flows-and-screens.md e na direção visual escolhida para o app "' + name + '" (' + state.selectedStyle + ', paleta: ' + pal + ', público-alvo Lei Seca / Saúde / Executivo):\n' +
+          '1. Crie docs/05-design-system.md enxuto com paleta semântica, hierarquia tipográfica (incluindo números tabulares para preço/PIN/placa), espaçamentos, raios de borda, altura de botões (56px thumb-zone) e padrão de Bottom Sheets.\n' +
+          '2. Crie mobile/src/theme/tokens.ts exportando esses tokens prontos para React Native/Expo (TypeScript).\n' +
+          'Limite: não altere App.tsx nem o mapa ainda.'
+        );
+      }
+
+      function getDynamicPrompt4() {
+        var repo = (state.githubRepo || '').trim() || '[LINK_DO_REPO_PRIVATE]';
+        return (
+          'Prepare a pasta raiz Corridinha para subir em um repositório Private no GitHub (' + repo + '): crie/revise um .gitignore na raiz ignorando node_modules, .expo, .env e arquivos temporários, confira se há algum arquivo sensível e faça o commit inicial "Aula 2: contexto, prototipo Expo e Design System".\n' +
+          'Atenção: verifique antes se mobile/.git pode gerar submódulo acidental e pergunte antes de alterar mobile/.git.'
+        );
+      }
+
+      function updateDynamicPrompts() {
+        var p2 = document.getElementById('prompt-2-text');
+        var p4 = document.getElementById('prompt-4-text');
+        if (p2) p2.textContent = getDynamicPrompt2();
+        if (p4) p4.textContent = getDynamicPrompt4();
+      }
+
+      function applyThemeUI() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        var b = document.getElementById('theme-toggle');
+        if (b) b.textContent = state.theme === 'dark' ? 'Tema Claro' : 'Tema Escuro';
+      }
+
+      function updateProgress() {
+        var ess = document.querySelectorAll('.essential-check');
+        var bon = document.querySelectorAll('.bonus-check');
+        var ed = 0, bd = 0;
+        ess.forEach(function (b) { if (b.checked) ed++; });
+        bon.forEach(function (b) { if (b.checked) bd++; });
+        var pct = Math.round((ed / (ess.length || 1)) * 100);
+        document.getElementById('progress-label').textContent = ed + ' de ' + ess.length;
+        document.getElementById('progress-bar').style.width = pct + '%';
+        document.getElementById('bonus-progress-label').textContent = 'Bônus: ' + bd + ' de ' + bon.length + ' feitos';
+      }
+
+      function applyChecksFromState() {
+        document.querySelectorAll('.step-check').forEach(function (b) { b.checked = Boolean(state.checks[b.getAttribute('data-id')]); });
+        updateProgress();
+      }
+
+      function applyStyleUI() {
+        document.querySelectorAll('.style-choice').forEach(function (btn) {
+          if (btn.getAttribute('data-style') === state.selectedStyle) btn.classList.add('btn-primary');
+          else btn.classList.remove('btn-primary');
+        });
+      }
+
+      function applyPhaseUI() {
+        document.querySelectorAll('.phase-btn').forEach(function (btn) {
+          if (btn.getAttribute('data-phase') === state.activePhase) btn.classList.add('active');
+          else btn.classList.remove('active');
+        });
+        var d = document.getElementById('phase-detail');
+        if (d && PHASE_TEXTS[state.activePhase]) d.innerHTML = PHASE_TEXTS[state.activePhase];
+      }
+
+      function applyFilterUI() {
+        document.getElementById('essentials-group').style.display = state.activeFilter === 'bonus' ? 'none' : 'flex';
+        document.getElementById('bonus-group').style.display = state.activeFilter === 'essential' ? 'none' : 'flex';
+        document.querySelectorAll('.tab-btn').forEach(function (t) {
+          if (t.getAttribute('data-filter') === state.activeFilter) t.classList.add('active');
+          else t.classList.remove('active');
+        });
+      }
+
+      var timerSec = 0, timerInt = null;
+      function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+      function initTimer() {
+        var d = document.getElementById('timer-display'), tog = document.getElementById('timer-toggle'), rst = document.getElementById('timer-reset');
+        tog.addEventListener('click', function () {
+          if (timerInt) { clearInterval(timerInt); timerInt = null; tog.textContent = 'Retomar'; }
+          else { timerInt = setInterval(function () { timerSec++; d.textContent = fmt(timerSec); }, 1000); tog.textContent = 'Pausar'; }
+        });
+        rst.addEventListener('click', function () {
+          if (timerInt) { clearInterval(timerInt); timerInt = null; }
+          timerSec = 0; d.textContent = '00:00'; tog.textContent = 'Iniciar';
+        });
+      }
+
+      var ACHIEVEMENTS = [
+        { id: 'a1', text: 'Relembramos a estrutura completa do projeto e onde paramos' },
+        { id: 'a2', text: 'Conferimos contas e ferramentas (GitHub, Gemini, Antigravity e Expo Go)' },
+        { id: 'b1', text: 'Revisamos o protótipo navegável com mapa BR, Garagem e Vistoria 360°' },
+        { id: 'b2', text: 'Validamos o nome oficial e as prioridades do MVP' },
+        { id: 'c1', text: 'Analisamos referências reais de UX/UI (Uber iOS no Mobbin)' },
+        { id: 'c2', text: 'Definimos a direção visual e paleta oficial da marca' },
+        { id: 'd1', text: 'Criamos docs/05-design-system.md e mobile/src/theme/tokens.ts' },
+        { id: 'd2', text: 'Aplicamos o Design System na tela inicial do app ao vivo' },
+        { id: 'e1', text: 'Fizemos o 1º backup seguro do projeto em repositório Private no GitHub' },
+        { id: 'x1', text: 'Extraímos um componente separado para deixar o código limpo' },
+        { id: 'x2', text: 'Testamos o protótipo ao vivo no celular via Expo Go' },
+        { id: 'x3', text: 'Vimos o modelo de dados que irá para o Supabase na Aula 3' }
+      ];
+
+      function buildStudentGuideBodyHtml(includeNotes) {
+        var name = getAppName(), pal = (state.palette || '').trim(), mvp = (state.mvpPriorities || '').trim(), repo = (state.githubRepo || '').trim(), notes = (state.notes || '').trim();
+        var ach = [];
+        ACHIEVEMENTS.forEach(function (it) { if (state.checks[it.id]) ach.push(it.text); });
+        if (!ach.length) ach = ['Retomamos o protótipo real com mapa do Brasil, Garagem e Vistoria 360°', 'Definimos a identidade visual e a direção de Design System', 'Criamos o manual de estilo e os tokens prontos para React Native/Expo', 'Preparamos o backup seguro do projeto no GitHub'];
+        var chk = '<svg class="pdf-ach-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        var achHtml = ach.map(function (t) { return '<div class="pdf-ach-item">' + chk + '<span>' + escapeHtml(t) + '</span></div>'; }).join('');
+        var mvpHtml = '';
+        if (mvp) {
+          var lines = mvp.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+          if (lines.length) mvpHtml = '<section class="pdf-section"><h3 class="pdf-section-title">Prioridades do MVP Definidas</h3><div class="pdf-card-box"><ul class="pdf-mission-list">' + lines.map(function (l) { return '<li>' + escapeHtml(l) + '</li>'; }).join('') + '</ul></div></section>';
+        }
+        var repoHtml = repo ? '<div><span class="pdf-repo-pill">Repositório GitHub (Private): ' + escapeHtml(repo) + '</span></div>' : '';
+        var notesHtml = (includeNotes && notes) ? '<section class="pdf-section"><h3 class="pdf-section-title">Anotações da Aula 2</h3><div class="pdf-notes-card"><div class="pdf-notes-body">' + escapeHtml(notes) + '</div></div></section>' : '';
+        var p3Text = document.getElementById('prompt-3-text') ? document.getElementById('prompt-3-text').textContent : '';
+
+        return (
+          '<div class="pdf-accent-bar"></div><div class="pdf-inner">' +
+          '<header class="pdf-header"><div><div class="pdf-pill-row"><span class="pdf-pill">GUIA PRÁTICO • AULA 2</span><span class="pdf-date">28/12/2026</span></div><h2 class="pdf-title">' + escapeHtml(name) + ': Design System &amp; Identidade Visual</h2><p class="pdf-subtitle">Aluna: <strong>Sabrina</strong> • Uber × DiDi Daijia (motorista no carro do cliente)</p></div><div class="pdf-tool-badge">Estilo: <strong>' + escapeHtml(state.selectedStyle) + '</strong></div></header>' +
+          '<section class="pdf-section"><h3 class="pdf-section-title">O que você conquistou hoje</h3><div class="pdf-achievements">' + achHtml + '</div></section>' +
+          '<section class="pdf-section"><h3 class="pdf-section-title">Identidade Visual &amp; O que é um Design System</h3><div class="pdf-two-col"><div class="pdf-card-box highlight"><div class="pdf-card-heading">Direção da Sua Marca</div><div class="pdf-card-text"><strong>Estilo:</strong> ' + escapeHtml(state.selectedStyle) + '<br /><strong>Paleta:</strong> ' + escapeHtml(pal || 'Definir cor principal + acento em tokens.ts') + '</div></div><div class="pdf-card-box"><div class="pdf-card-heading">Por que usamos Tokens?</div><div class="pdf-card-text"><code>tokens.ts</code> guarda as "tintas com nome" do app. Trocou uma cor ali, todas as telas atualizam juntas com consistência profissional.</div></div></div></section>' +
+          mvpHtml +
+          '<section class="pdf-section"><h3 class="pdf-section-title">Prompts Replicáveis da Aula 2</h3>' +
+            '<div class="pdf-prompt-card"><div class="pdf-prompt-head"><div class="pdf-prompt-label">1. Criar Design System e tokens.ts</div><button type="button" class="pdf-copy-prompt-btn" data-copy-prompt="mp2">Copiar</button></div><pre id="mp2" class="pdf-prompt-pre">' + escapeHtml(getDynamicPrompt2()) + '</pre></div>' +
+            '<div class="pdf-prompt-card"><div class="pdf-prompt-head"><div class="pdf-prompt-label">2. Aplicar identidade na Home (sem quebrar mapa/vistoria)</div><button type="button" class="pdf-copy-prompt-btn" data-copy-prompt="mp3">Copiar</button></div><pre id="mp3" class="pdf-prompt-pre">' + escapeHtml(p3Text) + '</pre></div>' +
+            '<div class="pdf-prompt-card"><div class="pdf-prompt-head"><div class="pdf-prompt-label">3. Salvar tudo no GitHub (Private)</div><button type="button" class="pdf-copy-prompt-btn" data-copy-prompt="mp4">Copiar</button></div><pre id="mp4" class="pdf-prompt-pre">' + escapeHtml(getDynamicPrompt4()) + '</pre></div>' +
+            repoHtml +
+          '</section>' +
+          '<section class="pdf-section"><h3 class="pdf-section-title">Dicionário Sem Medo (Aula 2)</h3><div class="pdf-three-col">' +
+            '<div class="pdf-card-box"><div class="pdf-card-heading">Design System</div><div class="pdf-card-text">Manual de cores, fontes e botões que dá unidade ao app.</div></div>' +
+            '<div class="pdf-card-box"><div class="pdf-card-heading">Tokens</div><div class="pdf-card-text">Arquivo central de estilo (<code>tokens.ts</code>) reutilizado em todo lugar.</div></div>' +
+            '<div class="pdf-card-box"><div class="pdf-card-heading">Componente</div><div class="pdf-card-text">Peça de Lego (botão, card, modal) fácil de reaproveitar.</div></div>' +
+            '<div class="pdf-card-box"><div class="pdf-card-heading">Refatorar</div><div class="pdf-card-text">Organizar o código sem quebrar o que já funciona.</div></div>' +
+            '<div class="pdf-card-box"><div class="pdf-card-heading">Bottom Sheet</div><div class="pdf-card-text">Gaveta inferior deslizante sobre o mapa (estilo Uber).</div></div>' +
+            '<div class="pdf-card-box"><div class="pdf-card-heading">MVP</div><div class="pdf-card-text">Versão enxuta real pronta para ir às lojas.</div></div>' +
+          '</div></section>' +
+          '<section class="pdf-section"><h3 class="pdf-section-title">Onde Estamos na Jornada &amp; Missão até Aula 3</h3>' +
+            '<div class="pdf-stepper"><div class="pdf-step done"><div class="pdf-step-title">1. Base &amp; Contexto</div><span class="pdf-step-tag">Concluída</span></div><div class="pdf-step done"><div class="pdf-step-title">2. Design &amp; Telas</div><span class="pdf-step-tag">Feito hoje</span></div><div class="pdf-step next"><div class="pdf-step-title">3. Dados &amp; Supabase</div><span class="pdf-step-tag">Próxima aula</span></div><div class="pdf-step"><div class="pdf-step-title">4. Play &amp; App Store</div><span class="pdf-step-tag">Publicação</span></div></div>' +
+            '<div class="pdf-mission-card"><div class="pdf-card-heading" style="color:#312e81;margin:0;">Checklist leve antes da Aula 3</div><ol class="pdf-mission-list"><li>Testar o protótipo no celular pelo <strong>Expo Go</strong> (ou no computador).</li><li>Anotar <strong>3 ajustes visuais ou de texto</strong> que você gostaria de lapidar.</li><li>Listar os dados essenciais que precisam ser salvos no banco (<strong>Supabase</strong>): conta do cliente, veículos da garagem e corridas.</li></ol></div>' +
+          '</section>' +
+          notesHtml +
+          '<footer class="pdf-footer"><span>Guia prático pós-Aula 2 preparado para a Sabrina</span><span>Próxima aula: Banco de Dados Real com Supabase</span></footer></div>'
+        );
+      }
+
+      function buildStandaloneGuideDocument(includeNotes) {
+        var body = buildStudentGuideBodyHtml(includeNotes);
+        return [
+          '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Guia-Aula-2-Sabrina</title><style>',
+          '*{box-sizing:border-box}body{margin:0;padding:24px 16px 60px;background:#e2e8f0;color:#0f172a;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}',
+          'a{color:#4338ca;text-decoration:underline;overflow-wrap:anywhere}',
+          '.export-bar{max-width:820px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1px solid #cbd5e1;border-radius:14px}',
+          '.export-btn{padding:9px 16px;border:none;border-radius:10px;background:#4f46e5;color:#fff;font-size:12px;font-weight:700;cursor:pointer}',
+          '.pdf-sheet{max-width:820px;margin:0 auto;background:#fff;color:#0f172a;border-radius:14px;border:1px solid #cbd5e1;overflow:hidden}',
+          '.pdf-accent-bar{height:6px;background:linear-gradient(90deg,#4f46e5,#0ea5e9,#10b981)}',
+          '.pdf-inner{padding:24px 26px 22px;display:flex;flex-direction:column;gap:15px}',
+          '.pdf-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid #e2e8f0}.pdf-header>div:first-child{flex:1 1 380px;min-width:0}',
+          '.pdf-pill-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}.pdf-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;font-size:12px;font-weight:700}',
+          '.pdf-date{font-size:12px;color:#64748b;font-weight:600}.pdf-title{margin:0;font-size:21px;font-weight:800;color:#0f172a}.pdf-subtitle{margin:4px 0 0;font-size:13px;color:#475569}',
+          '.pdf-tool-badge{padding:7px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;color:#334155;font-weight:600;white-space:nowrap}.pdf-tool-badge strong{color:#4338ca}',
+          '.pdf-section{display:flex;flex-direction:column;gap:8px}.pdf-section-title{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#4338ca;break-after:avoid}',
+          '.pdf-achievements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;break-inside:avoid}.pdf-ach-item{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:12px;color:#14532d;line-height:1.4}',
+          '.pdf-ach-icon{width:15px;height:15px;color:#16a34a;flex-shrink:0;margin-top:1px}',
+          '.pdf-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;break-inside:avoid}.pdf-three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;break-inside:avoid}',
+          '.pdf-card-box{padding:11px 13px;border-radius:11px;background:#f8fafc;border:1px solid #e2e8f0;break-inside:avoid}.pdf-card-box.highlight{background:#eef2ff;border-color:#c7d2fe}',
+          '.pdf-card-heading{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px}.pdf-card-text{font-size:12px;color:#475569;line-height:1.45;overflow-wrap:anywhere}',
+          '.pdf-prompt-card{padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;display:flex;flex-direction:column;gap:7px;break-inside:avoid}',
+          '.pdf-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pdf-prompt-label{font-size:12px;font-weight:700;color:#0f172a}.pdf-copy-prompt-btn{display:none}',
+          'pre.pdf-prompt-pre{margin:0;padding:10px 12px;border-radius:9px;background:#fff;border:1px solid #e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}',
+          '.pdf-stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;break-inside:avoid}.pdf-step{padding:9px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0}.pdf-step.done{background:#f0fdf4;border-color:#86efac}.pdf-step.next{background:#eef2ff;border-color:#a5b4fc}',
+          '.pdf-step-title{font-size:12px;font-weight:700;color:#0f172a}.pdf-step-tag{display:inline-block;margin-top:3px;font-size:12px;font-weight:700;color:#475569}.pdf-step.done .pdf-step-tag{color:#15803d}.pdf-step.next .pdf-step-tag{color:#4338ca}',
+          '.pdf-mission-card{padding:13px 15px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;display:flex;flex-direction:column;gap:6px;break-inside:avoid}.pdf-mission-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#1e293b;line-height:1.45}',
+          '.pdf-notes-card{padding:12px 14px;border-radius:11px;background:#fffbeb;border:1px solid #fde68a;break-inside:avoid}.pdf-notes-body{margin:4px 0 0;font-size:12px;color:#334155;white-space:pre-wrap;line-height:1.5}',
+          '.pdf-repo-pill{display:inline-flex;padding:5px 10px;border-radius:8px;background:#eef2ff;border:1px solid #c7d2fe;font-size:12px;color:#312e81;font-weight:600;overflow-wrap:anywhere}',
+          '.pdf-footer{padding-top:10px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b}',
+          '@page{size:A4;margin:11mm 12mm}@media print{body{background:#fff;padding:0}.export-bar{display:none!important}.pdf-sheet{max-width:none;overflow:visible!important;border:none!important;border-radius:0!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}',
+          '</style></head><body><div class="export-bar"><span style="font-size:12px;color:#475569">Clique em <strong>Salvar como PDF</strong> (Ctrl+P) para enviar à Sabrina.</span><button type="button" class="export-btn" onclick="window.print()">Salvar como PDF</button></div><article class="pdf-sheet">' + body + '</article></body></html>'
+        ].join('\n');
+      }
+
+      function init() {
+        loadState();
+        var pdfModal = document.getElementById('pdf-modal'), pdfPaper = document.getElementById('student-pdf-paper'), pdfIncludeNotes = document.getElementById('pdf-include-notes');
+        var prevTitle = document.title, printCleanupTimer = null;
+
+        function renderPdfPreview() { if (pdfPaper) pdfPaper.innerHTML = buildStudentGuideBodyHtml(Boolean(pdfIncludeNotes && pdfIncludeNotes.checked)); }
+        function refreshPdfIfOpen() { if (pdfModal && !pdfModal.classList.contains('hidden')) renderPdfPreview(); }
+        function openPdfModal() { renderPdfPreview(); pdfModal.classList.remove('hidden'); }
+        function closePdfModal() { pdfModal.classList.add('hidden'); }
+        function finishPrint() { if (printCleanupTimer) { clearTimeout(printCleanupTimer); printCleanupTimer = null; } document.body.classList.remove('printing-student-pdf'); document.title = prevTitle; }
+
+        document.getElementById('theme-toggle').addEventListener('click', function () {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          saveState();
+          applyThemeUI();
+        });
+
+        function bindInput(id, key) {
+          var el = document.getElementById(id), ind = document.getElementById('save-indicator');
+          if (!el) return;
+          el.value = state[key] || '';
+          el.addEventListener('input', function () { state[key] = el.value; saveState(); updateDynamicPrompts(); refreshPdfIfOpen(); if (ind) ind.textContent = 'Salvo'; });
+        }
+        bindInput('app-name-input', 'appName');
+        bindInput('palette-input', 'palette');
+        bindInput('mvp-input', 'mvpPriorities');
+        bindInput('github-repo-input', 'githubRepo');
+        bindInput('live-notes-input', 'notes');
+
+        document.querySelectorAll('.step-check').forEach(function (box) {
+          box.addEventListener('change', function () { state.checks[box.getAttribute('data-id')] = box.checked; saveState(); updateProgress(); refreshPdfIfOpen(); });
+        });
+        document.getElementById('reset-checks-btn').addEventListener('click', function () { state.checks = {}; saveState(); applyChecksFromState(); refreshPdfIfOpen(); showToast('Marcações zeradas'); });
+        document.querySelectorAll('.style-choice').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.selectedStyle = btn.getAttribute('data-style'); saveState(); applyStyleUI(); updateDynamicPrompts(); refreshPdfIfOpen(); showToast('Estilo: ' + state.selectedStyle); });
+        });
+        document.querySelectorAll('.phase-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.activePhase = btn.getAttribute('data-phase'); saveState(); applyPhaseUI(); });
+        });
+        document.querySelectorAll('.tab-btn').forEach(function (tab) {
+          tab.addEventListener('click', function () { state.activeFilter = tab.getAttribute('data-filter'); saveState(); applyFilterUI(); });
+        });
+
+        document.getElementById('copy-expo-cmd-btn').addEventListener('click', function () { copyText(document.getElementById('expo-cmd').textContent, 'Comando Expo copiado!'); });
+        document.getElementById('copy-prompt-1').addEventListener('click', function () { copyText(document.getElementById('prompt-1-text').textContent, 'Prompt 1 copiado!'); });
+        document.getElementById('copy-prompt-2').addEventListener('click', function () { copyText(getDynamicPrompt2(), 'Prompt 2 copiado!'); });
+        document.getElementById('copy-prompt-3').addEventListener('click', function () { copyText(document.getElementById('prompt-3-text').textContent, 'Prompt 3 copiado!'); });
+        document.getElementById('copy-prompt-4').addEventListener('click', function () { copyText(getDynamicPrompt4(), 'Prompt 4 copiado!'); });
+
+        document.getElementById('copy-whatsapp-task-btn').addEventListener('click', function () {
+          var msg = 'Sabrina, parabéns pela Aula 2! O "' + getAppName() + '" já está com Design System e identidade visual definidos!\n\nAté a Aula 3 (onde vamos conectar o Supabase para salvar dados reais), separa só 3 coisinhas leves:\n1) Testar o protótipo no celular pelo Expo Go (ou no PC)\n2) Anotar 3 ajustes visuais ou de texto que você gostaria de lapidar\n3) Confirmar quais dados o app precisa salvar primeiro (ex.: conta do cliente, veículos da garagem e corridas)\n\nQualquer dúvida me chama aqui!';
+          copyText(msg, 'Mensagem da tarefa copiada!');
+        });
+
+        document.getElementById('copy-summary-btn').addEventListener('click', function () {
+          var done = [], pend = [];
+          document.querySelectorAll('.step-check').forEach(function (b) {
+            var l = b.getAttribute('data-label');
+            if (b.checked) done.push('- [x] ' + l);
+            else if (b.classList.contains('essential-check')) pend.push('- [ ] ' + l);
+          });
+          var lines = [
+            'RESUMO — AULA 2 (' + getAppName().toUpperCase() + ' | SABRINA)',
+            'Direção visual: ' + state.selectedStyle,
+            'Paleta: ' + ((state.palette || '').trim() || 'A definir'),
+            'GitHub: ' + ((state.githubRepo || '').trim() || 'Ainda não informado'),
+            '', 'Concluídos (' + done.length + '):', done.length ? done.join('\n') : '- Nenhum item marcado',
+            '', 'Essenciais pendentes (' + pend.length + '):', pend.length ? pend.join('\n') : '- Todos os essenciais concluídos!',
+            '', 'Prioridades MVP:', (state.mvpPriorities || '').trim() || '- Sem anotações',
+            '', 'Notas / Aula 3 (Supabase):', (state.notes || '').trim() || '- Sem observações adicionais'
+          ];
+          copyText(lines.join('\n'), 'Resumo da Aula 2 copiado!');
+        });
+
+        window.addEventListener('afterprint', finishPrint);
+        document.querySelectorAll('.open-pdf-modal-btn').forEach(function (btn) { btn.addEventListener('click', openPdfModal); });
+        document.getElementById('pdf-close-btn').addEventListener('click', closePdfModal);
+        pdfModal.addEventListener('click', function (ev) { if (ev.target === pdfModal) closePdfModal(); });
+        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pdfModal.classList.contains('hidden')) closePdfModal(); });
+        pdfIncludeNotes.addEventListener('change', renderPdfPreview);
+        pdfPaper.addEventListener('click', function (ev) {
+          var b = ev.target && ev.target.closest ? ev.target.closest('.pdf-copy-prompt-btn') : null;
+          if (!b) return;
+          var pre = document.getElementById(b.getAttribute('data-copy-prompt'));
+          if (pre) copyText(pre.textContent, 'Prompt copiado!');
+        });
+        document.getElementById('pdf-print-btn').addEventListener('click', function () {
+          renderPdfPreview();
+          prevTitle = document.title;
+          document.title = 'Guia-Aula-2-Sabrina';
+          document.body.classList.add('printing-student-pdf');
+          try { window.print(); } catch (e) { finishPrint(); showToast('Use "Baixar p/ imprimir (.html)"'); return; }
+          if (printCleanupTimer) clearTimeout(printCleanupTimer);
+          printCleanupTimer = setTimeout(finishPrint, 1500);
+        });
+        document.getElementById('pdf-download-html-btn').addEventListener('click', function () {
+          var html = buildStandaloneGuideDocument(Boolean(pdfIncludeNotes.checked));
+          try {
+            var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Guia-Aula-2-Sabrina.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            showToast('Guia-Aula-2-Sabrina.html baixado!');
+          } catch (e) { showToast('Não foi possível baixar o arquivo'); }
+        });
+
+        applyThemeUI();
+        applyChecksFromState();
+        applyStyleUI();
+        applyPhaseUI();
+        applyFilterUI();
+        updateDynamicPrompts();
+        initTimer();
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
