@@ -97,7 +97,7 @@
     .progress-track { height: 10px; border-radius: 999px; background: var(--surface-input); border: 1px solid var(--border); overflow: hidden; margin-bottom: 6px; }
     .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
 
-    .three-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .three-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .tint-box { padding: 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
     .tint-box.success { background: var(--success-soft); border-color: var(--success-soft-border); }
     .tint-box.primary { background: var(--primary-soft); border-color: var(--primary-soft-border); }
@@ -303,14 +303,13 @@
           <div>• Criar <strong><code>mobile/src/theme/tokens.ts</code></strong> e aplicar na Home</div>
           <div>• Subir pasta raiz no <strong>GitHub (Private)</strong> — sem <code>.git</code> hoje!</div>
         </div>
+      </div>
 
-        <div class="tint-box warning">
-          <div class="tint-kicker" style="color: var(--warning);">Financeiro &amp; Comando Rápido</div>
-          <div><strong>Lembrete discreto:</strong> na planilha, a <strong>Aula 1 (R$ 150 — 19/11)</strong> ainda está como <code>Pendente</code>. Confirmar sem climão.</div>
-          <div class="cmd-row">
-            <code id="expo-cmd" class="cmd-code">cd "c:\Users\Administrator\Projects\Corridinha\mobile"; npx expo start --web --port 8081</code>
-            <button type="button" id="copy-expo-cmd-btn" class="btn btn-sm">Copiar</button>
-          </div>
+      <div class="tint-box" style="gap: 8px;">
+        <div class="tint-kicker" style="color: var(--text-muted);">Comando rápido para subir o protótipo no PC</div>
+        <div class="cmd-row">
+          <code id="expo-cmd" class="cmd-code">cd "c:\Users\Administrator\Projects\Corridinha\mobile"; npx expo start --web --port 8081</code>
+          <button type="button" id="copy-expo-cmd-btn" class="btn btn-sm">Copiar</button>
         </div>
       </div>
 
