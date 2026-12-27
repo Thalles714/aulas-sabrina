@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Oficial — Arsenal de Agent Skills (Corridinha)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page-wrap {
+      max-width: 820px;
+      margin: 24px auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #0f172a;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4f46e5;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      line-height: 1.25;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 12.5px;
+      color: #475569;
+    }
+    .meta-box {
+      text-align: right;
+      font-size: 11.5px;
+      color: #475569;
+      flex-shrink: 0;
+      line-height: 1.6;
+    }
+    .meta-box strong { color: #0f172a; }
+    .howto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+      break-inside: avoid;
+    }
+    .howto-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .howto-step {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #4f46e5;
+      margin-bottom: 3px;
+    }
+    .howto-text {
+      font-size: 11.5px;
+      color: #334155;
+      margin: 0;
+    }
+    .tip-bar {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #059669;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: #064e3b;
+      break-inside: avoid;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #475569;
+      margin: 0 0 8px;
+      break-after: avoid;
+    }
+    .prompt-container {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #4f46e5;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    pre.prompt-full {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+      font-size: 10.6px;
+      line-height: 1.52;
+      color: #0f172a;
+    }
+    .doc-footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #64748b;
+      break-inside: avoid;
+    }
+    @media print {
+      html, body { background: #ffffff; }
+      .page-wrap {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .prompt-container {
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="doc-header">
+      <div>
+        <span class="kicker">Aula 2 • Material Oficial da Aluna</span>
+        <h1>Prompt — Arsenal de Agent Skills</h1>
+        <p class="subtitle">Prompt completo para instalar o conjunto profissional de skills no Antigravity antes de buscar referências e evoluir o app.</p>
+      </div>
+      <div class="meta-box">
+        <div><strong>Aluna:</strong> Sabrina</div>
+        <div><strong>Projeto:</strong> Corridinha</div>
+        <div><strong>Data:</strong> 27/12/2026 • 19h</div>
+      </div>
+    </header>
+
+    <div class="howto-grid">
+      <div class="howto-card">
+        <div class="howto-step">Passo 1 • Abrir pasta</div>
+        <p class="howto-text">Abra o Antigravity na pasta do projeto (<code>Corridinha</code>) e ajuste o caminho se no seu PC a pasta tiver outro nome.</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-step">Passo 2 • Colar integral</div>
+        <p class="howto-text">Copie o prompt abaixo por completo (ou use o botão <strong>Copiar</strong> direto na plataforma da aula) e envie no chat.</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-step">Passo 3 • Referências</div>
+        <p class="howto-text">Com as skills instaladas e validadas na tabela final, partimos para a busca de referências visuais e Design System.</p>
+      </div>
+    </div>
+
+    <div class="tip-bar">
+      <strong>Nota para replicar no seu computador:</strong> ajuste o caminho <code>C:\Users\Administrator\Projects\Corridinha</code> para o caminho real da sua pasta do projeto e verifique se a skill local do bloco 10 (<code>extract-html-design-system</code>) já existe na sua máquina antes de rodar.
+    </div>
+
+    <div class="section-label">Prompt Completo (copiar e colar no Antigravity)</div>
+    <div class="prompt-container">
+      <pre class="prompt-full">Quero que você instale um arsenal de Agent Skills profissionais e consolidadas no GitHub para auxiliar no desenvolvimento do meu aplicativo Corridinha.
+
+O projeto está localizado em:
+
+C:\Users\Administrator\Projects\Corridinha
+
+O aplicativo utiliza React Native, Expo e TypeScript. Possui uma arquitetura de mobilidade urbana com MapLibre, PostGIS, H3, OSRM e WebSockets, conforme a documentação existente no projeto.
+
+Sua tarefa neste momento é EXCLUSIVAMENTE instalar e disponibilizar as skills abaixo no Antigravity.
+
+Acesse diretamente os repositórios oficiais, consulte a documentação de instalação mais recente e instale as skills originais disponibilizadas pelos seus respectivos autores.
+
+Priorize instalações compatíveis com o Antigravity e preserve todos os recursos auxiliares necessários para o funcionamento das skills, incluindo scripts, referências, datasets e arquivos de configuração internos.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+01. UI UX PRO MAX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+Instalar:
+
+- ui-ux-pro-max
+
+Utilizar o instalador oficial compatível com Antigravity.
+
+Essa é uma das prioridades máximas.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+02. IMPECCABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/pbakaus/impeccable
+
+Instalar o Impeccable completo, incluindo todas as funcionalidades e comandos oficiais disponíveis para refinamento visual, auditoria, responsividade, consistência, tipografia, cores, animações, UX e qualidade de interfaces.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+03. ANTHROPIC — OFFICIAL AGENT SKILLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/anthropics/skills
+
+Instalar:
+
+- frontend-design
+- webapp-testing
+- web-artifacts-builder
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+04. WSHOBSON — DESIGN SYSTEM E ENGENHARIA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/wshobson/agents
+
+Instalar as skills disponíveis relacionadas a:
+
+Design System e UI/UX:
+
+- design-system-patterns
+- accessibility-compliance
+- interaction-design
+- mobile-ios-design
+- mobile-android-design
+- react-native-design
+- responsive-design
+- visual-design-foundations
+- web-component-design
+- wcag-audit-patterns
+
+Backend e arquitetura:
+
+- architecture-patterns
+- api-design-principles
+- auth-implementation-patterns
+- microservices-patterns
+- nodejs-backend-patterns
+- error-handling-patterns
+- cqrs-implementation
+- saga-orchestration
+- event-store-design
+
+Banco de dados:
+
+- sql-optimization-patterns
+- database-migration
+- postgresql-table-design
+
+Frontend e TypeScript:
+
+- typescript-advanced-types
+- react-state-management
+- react-native-architecture
+- javascript-testing-patterns
+- e2e-testing-patterns
+
+Segurança e infraestrutura:
+
+- security-requirement-extraction
+- secrets-management
+- deployment-pipeline-design
+- github-actions-templates
+
+Prioridade máxima para design-system-patterns.
+
+Verifique os identificadores atuais diretamente no repositório.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+05. VERCEL — OFFICIAL AGENT SKILLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/vercel-labs/agent-skills
+
+Instalar:
+
+- vercel-react-best-practices
+- vercel-react-native-skills
+- vercel-composition-patterns
+- web-design-guidelines
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+06. EXPO — OFFICIAL AGENT SKILLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/expo/skills
+
+Instalar as skills oficiais disponíveis para desenvolvimento de aplicações Expo, especialmente:
+
+- expo-design-system
+- expo-native-ui
+- expo-router
+- expo-data-fetching
+- expo-project-structure
+- expo-animation
+- expo-dev-client
+- expo-upgrade
+- expo-ui
+- expo-dom
+
+Incluir também as skills oficiais disponíveis para builds, deployment, performance, debugging e testes de aplicações Expo.
+
+Prioridade máxima para expo-design-system.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+07. CALLSTACK — REACT NATIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/callstackincubator/agent-skills
+
+Instalar:
+
+- react-native-best-practices
+
+Incluir as demais skills oficiais relevantes para performance, otimização, renderização, memória, animações e arquitetura React Native.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+08. JEFF ALLAN — SOFTWARE ENGINEERING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/Jeffallan/claude-skills
+
+Instalar:
+
+- react-native-expert
+- react-expert
+- typescript-pro
+- javascript-pro
+- nodejs-expert
+- api-designer
+- architecture-designer
+- fullstack-guardian
+- websocket-engineer
+- database-optimizer
+- postgres-pro
+- sql-pro
+- secure-code-guardian
+- security-reviewer
+- code-reviewer
+- debugging-wizard
+- test-master
+- playwright-expert
+- monitoring-expert
+- devops-engineer
+- microservices-architect
+- feature-forge
+- specification-miner
+
+Verificar os nomes oficiais disponíveis na versão atual.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+09. SUPABASE — POSTGRESQL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/supabase/agent-skills
+
+Instalar:
+
+- supabase-postgres-best-practices
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. EXTRACT HTML DESIGN SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Esta skill já existe localmente no meu computador.
+
+Localização:
+
+C:\Users\Administrator\.codex\skills\extract-html-design-system
+
+Essa é uma das skills mais importantes para o meu processo de desenvolvimento.
+
+Instale essa skill no Antigravity utilizando integralmente a versão local existente.
+
+Preserve:
+
+- SKILL.md
+- references/original-prompt.md
+- agents/
+- Todos os demais arquivos e recursos existentes.
+
+Não reescreva, simplifique, resuma ou modifique as instruções originais dessa skill.
+
+Ela será utilizada futuramente para extrair Design Systems de websites, arquivos HTML, CSS, JavaScript e referências que armazeno em:
+
+C:\Users\Administrator\Projects\Corridinha\assets\templates
+
+Não execute a extração neste momento.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INSTRUÇÕES DE INSTALAÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Utilize preferencialmente o gerenciador oficial de Agent Skills:
+
+https://github.com/vercel-labs/skills
+
+Consulte a documentação atual de cada repositório e utilize o método de instalação recomendado pelos autores.
+
+Verifique as skills que já estão instaladas e disponíveis no Antigravity para evitar duplicidades.
+
+Priorize a instalação global no ambiente do usuário, de forma que eu possa utilizar essas skills também em outros projetos.
+
+Verifique a compatibilidade efetiva com a versão atual do Antigravity.
+
+Se alguma skill tiver sido renomeada, identifique sua versão oficial correspondente.
+
+Se alguma skill não existir mais, informe no relatório final.
+
+Não invente skills para substituir aquelas que não encontrar.
+
+Não instale todos os conteúdos de repositórios gigantes indiscriminadamente.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESTRIÇÕES IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- NÃO crie novas skills personalizadas.
+- NÃO crie agentes personalizados.
+- NÃO crie regras permanentes.
+- NÃO crie workflows personalizados.
+- NÃO altere o GEMINI.md.
+- NÃO altere o AGENTS.md.
+- NÃO crie arquivos de instruções no projeto.
+- NÃO modifique a estrutura do Corridinha.
+- NÃO altere o código-fonte.
+- NÃO instale dependências no aplicativo.
+- NÃO altere package.json ou package-lock.json.
+- NÃO modifique meus templates.
+- NÃO crie nenhum Design System neste momento.
+- NÃO defina identidade visual.
+- NÃO comece a desenvolver funcionalidades.
+- NÃO execute refatorações.
+- NÃO realize commits ou deploys.
+- NÃO crie documentos ou relatórios dentro do projeto.
+
+Quero apenas disponibilizar as skills originais dos repositórios selecionados e a skill local de extração de Design System.
+
+Eu mesmo decidirei posteriormente quando e como utilizar cada uma delas.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+VALIDAÇÃO FINAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ao concluir, apresente diretamente no chat uma tabela contendo:
+
+- Nome da skill.
+- Repositório de origem.
+- Quantidade atual de estrelas do repositório.
+- Diretório de instalação.
+- Status da instalação.
+- Compatibilidade com Antigravity.
+
+Informe também:
+
+- Total de skills disponíveis.
+- Total de novas instalações.
+- Skills que já estavam instaladas.
+- Skills indisponíveis ou incompatíveis.
+- Eventuais dependências pendentes.
+- Se preciso reiniciar o Antigravity para reconhecê-las.
+
+Confirme que a skill extract-html-design-system foi instalada integralmente e que o projeto Corridinha permaneceu intacto.
+
+Execute efetivamente as instalações. Não quero apenas uma lista de recomendações ou um tutorial.</pre>
+    </div>
+
+    <footer class="doc-footer">
+      <span>Aulas de Desenvolvimento de App (Expo) • Sabrina</span>
+      <span>Plataforma: https://thalles714.github.io/aulas-sabrina/</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -247,11 +247,11 @@
         <div class="badges">
           <span class="badge badge-primary">AULA 2</span>
           <span class="badge badge-success">CORRIDINHA</span>
-          <span class="badge">28/12 • 10h</span>
+          <span class="badge">27/12 • 19h</span>
           <span class="badge badge-student">Aluna: Sabrina</span>
         </div>
-        <h1>Retomada, Design System &amp; Identidade do Corridinha</h1>
-        <p class="subtitle">1 mês depois da Aula 1 — retome com leveza, dê a cara oficial ao app com Design System real e salve tudo no GitHub.</p>
+        <h1>Agent Skills, Referências &amp; Design System (Corridinha)</h1>
+        <p class="subtitle">Foco principal de hoje: ensinar Agent Skills, instalar o arsenal profissional com o prompt oficial e depois ir atrás das referências visuais.</p>
       </div>
 
       <div class="actions-bar">
@@ -259,6 +259,7 @@
         <a href="https://docs.google.com/spreadsheets/d/1Ykjs6vh4Vf2viZmdFxmC3Kj9RTX0LlIQYn1rTxDiJ_M/edit" target="_blank" rel="noopener noreferrer" class="btn">Sheets</a>
         <a href="http://localhost:8081" target="_blank" rel="noopener noreferrer" class="btn link-btn">Protótipo ↗</a>
         <a href="https://mobbin.com/apps/uber-ios-51d7d6f1-1a92-4d18-bb0c-0958f4d14598/d3962942-f984-494a-91bc-1d31f6e974e9/screens" target="_blank" rel="noopener noreferrer" class="btn link-btn">Mobbin ↗</a>
+        <a href="Prompt-Arsenal-Skills-Sabrina.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-success-soft">PDF Prompt Skills ↗</a>
         <button type="button" class="btn btn-accent-soft open-pdf-modal-btn">PDF da Aluna</button>
 
         <div class="timer-box">
@@ -297,10 +298,10 @@
         </div>
 
         <div class="tint-box primary">
-          <div class="tint-kicker" style="color: var(--primary);">O que falta HOJE (Aula 2)</div>
-          <div>• Tour no protótipo + validar <strong>nome e MVP</strong></div>
-          <div>• Criar <strong><code>docs/05-design-system.md</code></strong></div>
-          <div>• Criar <strong><code>mobile/src/theme/tokens.ts</code></strong> e aplicar na Home</div>
+          <div class="tint-kicker" style="color: var(--primary);">O que falta HOJE (Aula 2 — 19h)</div>
+          <div>• <strong>Foco 1:</strong> Ensinar <strong>Agent Skills</strong> + instalar arsenal (10 blocos) via Prompt Oficial</div>
+          <div>• <strong>Foco 2:</strong> Buscar <strong>referências visuais</strong> (Mobbin + templates em <code>assets/templates</code>)</div>
+          <div>• Criar <strong><code>docs/05-design-system.md</code></strong> + <strong><code>mobile/src/theme/tokens.ts</code></strong></div>
           <div>• Subir pasta raiz no <strong>GitHub (Private)</strong> — sem <code>.git</code> hoje!</div>
         </div>
       </div>
@@ -345,7 +346,7 @@
         <div class="card filter-bar">
           <div class="tabs">
             <button type="button" class="tab-btn active" data-filter="all">Tudo</button>
-            <button type="button" class="tab-btn" data-filter="essential">Essenciais (5)</button>
+            <button type="button" class="tab-btn" data-filter="essential">Essenciais (6)</button>
             <button type="button" class="tab-btn" data-filter="bonus">Extras / Bônus (3)</button>
           </div>
           <button id="reset-checks-btn" type="button" class="btn btn-sm">Resetar marcações</button>
@@ -366,7 +367,331 @@
 
           <details open class="card topic-card">
             <summary>
-              <div class="topic-head"><span class="topic-letter">B</span><div><h2 class="topic-title">Tour no Protótipo Real do Corridinha</h2><p class="topic-desc">Navegar juntos em localhost:8081 e definir o MVP</p></div></div>
+              <div class="topic-head"><span class="topic-letter success">B</span><div><h2 class="topic-title">Foco Principal: Agent Skills &amp; Arsenal Profissional</h2><p class="topic-desc">Ensinar como funcionam as skills e instalar os 10 blocos essenciais antes das referências</p></div></div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="topic-body">
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="s1" data-label="Explicar o que são Agent Skills e por que instalar antes de buscar referências" /><span>Explicar com analogia simples o que são <strong>Agent Skills</strong> (manuais de especialistas que o Antigravity carrega sob demanda) e por que organizam o projeto inteiro antes de buscar referências.</span></label>
+              <label class="check-item"><input type="checkbox" class="step-check essential-check" data-id="s2" data-label="Executar o Prompt Oficial do Arsenal de Skills (10 blocos) e validar tabela final" /><span>Executar juntos o <strong>Prompt Oficial do Arsenal de Skills</strong> (10 blocos: UI UX Pro Max, Impeccable, Anthropic, wshobson, Vercel, Expo, Callstack, Jeff Allan, Supabase + <code>extract-html-design-system</code>) e conferir a tabela final de instalação.</span></label>
+              <div class="prompt-box">
+                <div class="prompt-header">
+                  <span>Prompt Oficial — Arsenal de Agent Skills (10 Blocos)</span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                    <a href="Prompt-Arsenal-Skills-Sabrina.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-success-soft btn-sm">Baixar PDF ↗</a>
+                    <button type="button" id="copy-prompt-skills" class="btn btn-primary btn-sm">Copiar Prompt Completo</button>
+                  </div>
+                </div>
+                <pre id="prompt-skills-text" class="prompt-code" style="max-height: 260px; overflow-y: auto;">Quero que você instale um arsenal de Agent Skills profissionais e consolidadas no GitHub para auxiliar no desenvolvimento do meu aplicativo Corridinha.
+
+O projeto está localizado em:
+
+C:\Users\Administrator\Projects\Corridinha
+
+O aplicativo utiliza React Native, Expo e TypeScript. Possui uma arquitetura de mobilidade urbana com MapLibre, PostGIS, H3, OSRM e WebSockets, conforme a documentação existente no projeto.
+
+Sua tarefa neste momento é EXCLUSIVAMENTE instalar e disponibilizar as skills abaixo no Antigravity.
+
+Acesse diretamente os repositórios oficiais, consulte a documentação de instalação mais recente e instale as skills originais disponibilizadas pelos seus respectivos autores.
+
+Priorize instalações compatíveis com o Antigravity e preserve todos os recursos auxiliares necessários para o funcionamento das skills, incluindo scripts, referências, datasets e arquivos de configuração internos.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+01. UI UX PRO MAX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+Instalar:
+
+- ui-ux-pro-max
+
+Utilizar o instalador oficial compatível com Antigravity.
+
+Essa é uma das prioridades máximas.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+02. IMPECCABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/pbakaus/impeccable
+
+Instalar o Impeccable completo, incluindo todas as funcionalidades e comandos oficiais disponíveis para refinamento visual, auditoria, responsividade, consistência, tipografia, cores, animações, UX e qualidade de interfaces.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+03. ANTHROPIC — OFFICIAL AGENT SKILLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/anthropics/skills
+
+Instalar:
+
+- frontend-design
+- webapp-testing
+- web-artifacts-builder
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+04. WSHOBSON — DESIGN SYSTEM E ENGENHARIA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/wshobson/agents
+
+Instalar as skills disponíveis relacionadas a:
+
+Design System e UI/UX:
+
+- design-system-patterns
+- accessibility-compliance
+- interaction-design
+- mobile-ios-design
+- mobile-android-design
+- react-native-design
+- responsive-design
+- visual-design-foundations
+- web-component-design
+- wcag-audit-patterns
+
+Backend e arquitetura:
+
+- architecture-patterns
+- api-design-principles
+- auth-implementation-patterns
+- microservices-patterns
+- nodejs-backend-patterns
+- error-handling-patterns
+- cqrs-implementation
+- saga-orchestration
+- event-store-design
+
+Banco de dados:
+
+- sql-optimization-patterns
+- database-migration
+- postgresql-table-design
+
+Frontend e TypeScript:
+
+- typescript-advanced-types
+- react-state-management
+- react-native-architecture
+- javascript-testing-patterns
+- e2e-testing-patterns
+
+Segurança e infraestrutura:
+
+- security-requirement-extraction
+- secrets-management
+- deployment-pipeline-design
+- github-actions-templates
+
+Prioridade máxima para design-system-patterns.
+
+Verifique os identificadores atuais diretamente no repositório.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+05. VERCEL — OFFICIAL AGENT SKILLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/vercel-labs/agent-skills
+
+Instalar:
+
+- vercel-react-best-practices
+- vercel-react-native-skills
+- vercel-composition-patterns
+- web-design-guidelines
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+06. EXPO — OFFICIAL AGENT SKILLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/expo/skills
+
+Instalar as skills oficiais disponíveis para desenvolvimento de aplicações Expo, especialmente:
+
+- expo-design-system
+- expo-native-ui
+- expo-router
+- expo-data-fetching
+- expo-project-structure
+- expo-animation
+- expo-dev-client
+- expo-upgrade
+- expo-ui
+- expo-dom
+
+Incluir também as skills oficiais disponíveis para builds, deployment, performance, debugging e testes de aplicações Expo.
+
+Prioridade máxima para expo-design-system.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+07. CALLSTACK — REACT NATIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/callstackincubator/agent-skills
+
+Instalar:
+
+- react-native-best-practices
+
+Incluir as demais skills oficiais relevantes para performance, otimização, renderização, memória, animações e arquitetura React Native.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+08. JEFF ALLAN — SOFTWARE ENGINEERING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/Jeffallan/claude-skills
+
+Instalar:
+
+- react-native-expert
+- react-expert
+- typescript-pro
+- javascript-pro
+- nodejs-expert
+- api-designer
+- architecture-designer
+- fullstack-guardian
+- websocket-engineer
+- database-optimizer
+- postgres-pro
+- sql-pro
+- secure-code-guardian
+- security-reviewer
+- code-reviewer
+- debugging-wizard
+- test-master
+- playwright-expert
+- monitoring-expert
+- devops-engineer
+- microservices-architect
+- feature-forge
+- specification-miner
+
+Verificar os nomes oficiais disponíveis na versão atual.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+09. SUPABASE — POSTGRESQL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+https://github.com/supabase/agent-skills
+
+Instalar:
+
+- supabase-postgres-best-practices
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. EXTRACT HTML DESIGN SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Esta skill já existe localmente no meu computador.
+
+Localização:
+
+C:\Users\Administrator\.codex\skills\extract-html-design-system
+
+Essa é uma das skills mais importantes para o meu processo de desenvolvimento.
+
+Instale essa skill no Antigravity utilizando integralmente a versão local existente.
+
+Preserve:
+
+- SKILL.md
+- references/original-prompt.md
+- agents/
+- Todos os demais arquivos e recursos existentes.
+
+Não reescreva, simplifique, resuma ou modifique as instruções originais dessa skill.
+
+Ela será utilizada futuramente para extrair Design Systems de websites, arquivos HTML, CSS, JavaScript e referências que armazeno em:
+
+C:\Users\Administrator\Projects\Corridinha\assets\templates
+
+Não execute a extração neste momento.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INSTRUÇÕES DE INSTALAÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Utilize preferencialmente o gerenciador oficial de Agent Skills:
+
+https://github.com/vercel-labs/skills
+
+Consulte a documentação atual de cada repositório e utilize o método de instalação recomendado pelos autores.
+
+Verifique as skills que já estão instaladas e disponíveis no Antigravity para evitar duplicidades.
+
+Priorize a instalação global no ambiente do usuário, de forma que eu possa utilizar essas skills também em outros projetos.
+
+Verifique a compatibilidade efetiva com a versão atual do Antigravity.
+
+Se alguma skill tiver sido renomeada, identifique sua versão oficial correspondente.
+
+Se alguma skill não existir mais, informe no relatório final.
+
+Não invente skills para substituir aquelas que não encontrar.
+
+Não instale todos os conteúdos de repositórios gigantes indiscriminadamente.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESTRIÇÕES IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- NÃO crie novas skills personalizadas.
+- NÃO crie agentes personalizados.
+- NÃO crie regras permanentes.
+- NÃO crie workflows personalizados.
+- NÃO altere o GEMINI.md.
+- NÃO altere o AGENTS.md.
+- NÃO crie arquivos de instruções no projeto.
+- NÃO modifique a estrutura do Corridinha.
+- NÃO altere o código-fonte.
+- NÃO instale dependências no aplicativo.
+- NÃO altere package.json ou package-lock.json.
+- NÃO modifique meus templates.
+- NÃO crie nenhum Design System neste momento.
+- NÃO defina identidade visual.
+- NÃO comece a desenvolver funcionalidades.
+- NÃO execute refatorações.
+- NÃO realize commits ou deploys.
+- NÃO crie documentos ou relatórios dentro do projeto.
+
+Quero apenas disponibilizar as skills originais dos repositórios selecionados e a skill local de extração de Design System.
+
+Eu mesmo decidirei posteriormente quando e como utilizar cada uma delas.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+VALIDAÇÃO FINAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ao concluir, apresente diretamente no chat uma tabela contendo:
+
+- Nome da skill.
+- Repositório de origem.
+- Quantidade atual de estrelas do repositório.
+- Diretório de instalação.
+- Status da instalação.
+- Compatibilidade com Antigravity.
+
+Informe também:
+
+- Total de skills disponíveis.
+- Total de novas instalações.
+- Skills que já estavam instaladas.
+- Skills indisponíveis ou incompatíveis.
+- Eventuais dependências pendentes.
+- Se preciso reiniciar o Antigravity para reconhecê-las.
+
+Confirme que a skill extract-html-design-system foi instalada integralmente e que o projeto Corridinha permaneceu intacto.
+
+Execute efetivamente as instalações. Não quero apenas uma lista de recomendações ou um tutorial.</pre>
+              </div>
+              <div class="tint-box success"><div><strong>Sequência da aula:</strong> assim que as skills estiverem instaladas e confirmadas, partimos direto para a <strong>busca de referências visuais</strong> (Mobbin + templates em <code>assets/templates</code>) no bloco D!</div></div>
+            </div>
+          </details>
+
+          <details open class="card topic-card">
+            <summary>
+              <div class="topic-head"><span class="topic-letter">C</span><div><h2 class="topic-title">Tour no Protótipo Real do Corridinha</h2><p class="topic-desc">Navegar juntos em localhost:8081 e definir o MVP</p></div></div>
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </summary>
             <div class="topic-body">
@@ -381,7 +706,7 @@
 
           <details open class="card topic-card">
             <summary>
-              <div class="topic-head"><span class="topic-letter">C</span><div><h2 class="topic-title">Olho de Designer &amp; Direção Visual</h2><p class="topic-desc">Transformar prints do Mobbin em regras claras de marca</p></div></div>
+              <div class="topic-head"><span class="topic-letter">D</span><div><h2 class="topic-title">Referências Visuais &amp; Direção de Marca</h2><p class="topic-desc">Após instalar as skills: buscar referências no Mobbin e definir regras de marca</p></div></div>
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </summary>
             <div class="topic-body">
@@ -400,7 +725,7 @@
 
           <details open class="card topic-card">
             <summary>
-              <div class="topic-head"><span class="topic-letter success">D</span><div><h2 class="topic-title">Mão na Massa: Design System Real ("Momento Uau")</h2><p class="topic-desc">Criar 05-design-system.md + tokens.ts e aplicar na Home ao vivo</p></div></div>
+              <div class="topic-head"><span class="topic-letter success">E</span><div><h2 class="topic-title">Mão na Massa: Design System Real ("Momento Uau")</h2><p class="topic-desc">Criar 05-design-system.md + tokens.ts e aplicar na Home ao vivo</p></div></div>
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </summary>
             <div class="topic-body">
@@ -421,7 +746,7 @@ Limite seguro: mantenha intacto o mapa BrazilLiveMap.tsx, a busca PUDO, a Garage
 
           <details open class="card topic-card">
             <summary>
-              <div class="topic-head"><span class="topic-letter">E</span><div><h2 class="topic-title">Backup no GitHub &amp; Tarefa até Aula 3</h2><p class="topic-desc">Subir pasta raiz em repo Private e preparar entrada do Supabase</p></div></div>
+              <div class="topic-head"><span class="topic-letter">F</span><div><h2 class="topic-title">Backup no GitHub &amp; Tarefa até Aula 3</h2><p class="topic-desc">Subir pasta raiz em repo Private e preparar entrada do Supabase</p></div></div>
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </summary>
             <div class="topic-body">
@@ -474,6 +799,7 @@ Limite seguro: mantenha intacto o mapa BrazilLiveMap.tsx, a busca PUDO, a Garage
       <aside class="sidebar-col">
         <section class="card side-card">
           <h2 class="side-title">Dicionário de Analogias (Aula 2)</h2>
+          <div class="analogy-item"><div class="analogy-term">Agent Skill</div><div class="analogy-desc">Manual de especialista pronto (UI/UX, Expo, Supabase) que o Antigravity carrega sob demanda para executar como sênior.</div></div>
           <div class="analogy-item"><div class="analogy-term">Design System</div><div class="analogy-desc">Manual de identidade (cores, fontes, botões) que evita cada tela parecer de um app diferente.</div></div>
           <div class="analogy-item"><div class="analogy-term">Design Tokens</div><div class="analogy-desc">As "tintas com nome" (<code>tokens.ts</code>): muda uma cor ali e o app inteiro atualiza sozinho.</div></div>
           <div class="analogy-item"><div class="analogy-term">Componente</div><div class="analogy-desc">Peça de Lego reutilizável (ex.: botão principal ou card do carro).</div></div>
@@ -700,6 +1026,8 @@ Limite seguro: mantenha intacto o mapa BrazilLiveMap.tsx, a busca PUDO, a Garage
       var ACHIEVEMENTS = [
         { id: 'a1', text: 'Relembramos a estrutura completa do projeto e onde paramos' },
         { id: 'a2', text: 'Conferimos contas e ferramentas (GitHub, Gemini, Antigravity e Expo Go)' },
+        { id: 's1', text: 'Entendemos o que são Agent Skills e como organizam o projeto inteiro' },
+        { id: 's2', text: 'Instalamos o arsenal profissional de Agent Skills (10 blocos) no Antigravity' },
         { id: 'b1', text: 'Revisamos o protótipo navegável com mapa BR, Garagem e Vistoria 360°' },
         { id: 'b2', text: 'Validamos o nome oficial e as prioridades do MVP' },
         { id: 'c1', text: 'Analisamos referências reais de UX/UI (Uber iOS no Mobbin)' },
@@ -730,7 +1058,7 @@ Limite seguro: mantenha intacto o mapa BrazilLiveMap.tsx, a busca PUDO, a Garage
 
         return (
           '<div class="pdf-accent-bar"></div><div class="pdf-inner">' +
-          '<header class="pdf-header"><div><div class="pdf-pill-row"><span class="pdf-pill">GUIA PRÁTICO • AULA 2</span><span class="pdf-date">28/12/2026</span></div><h2 class="pdf-title">' + escapeHtml(name) + ': Design System &amp; Identidade Visual</h2><p class="pdf-subtitle">Aluna: <strong>Sabrina</strong> • Uber × DiDi Daijia (motorista no carro do cliente)</p></div><div class="pdf-tool-badge">Estilo: <strong>' + escapeHtml(state.selectedStyle) + '</strong></div></header>' +
+          '<header class="pdf-header"><div><div class="pdf-pill-row"><span class="pdf-pill">GUIA PRÁTICO • AULA 2</span><span class="pdf-date">27/12/2026 • 19h</span></div><h2 class="pdf-title">' + escapeHtml(name) + ': Agent Skills, Referências &amp; Design System</h2><p class="pdf-subtitle">Aluna: <strong>Sabrina</strong> • Uber × DiDi Daijia (motorista no carro do cliente)</p></div><div class="pdf-tool-badge">Estilo: <strong>' + escapeHtml(state.selectedStyle) + '</strong></div></header>' +
           '<section class="pdf-section"><h3 class="pdf-section-title">O que você conquistou hoje</h3><div class="pdf-achievements">' + achHtml + '</div></section>' +
           '<section class="pdf-section"><h3 class="pdf-section-title">Identidade Visual &amp; O que é um Design System</h3><div class="pdf-two-col"><div class="pdf-card-box highlight"><div class="pdf-card-heading">Direção da Sua Marca</div><div class="pdf-card-text"><strong>Estilo:</strong> ' + escapeHtml(state.selectedStyle) + '<br /><strong>Paleta:</strong> ' + escapeHtml(pal || 'Definir cor principal + acento em tokens.ts') + '</div></div><div class="pdf-card-box"><div class="pdf-card-heading">Por que usamos Tokens?</div><div class="pdf-card-text"><code>tokens.ts</code> guarda as "tintas com nome" do app. Trocou uma cor ali, todas as telas atualizam juntas com consistência profissional.</div></div></div></section>' +
           mvpHtml +
@@ -836,6 +1164,8 @@ Limite seguro: mantenha intacto o mapa BrazilLiveMap.tsx, a busca PUDO, a Garage
         });
 
         document.getElementById('copy-expo-cmd-btn').addEventListener('click', function () { copyText(document.getElementById('expo-cmd').textContent, 'Comando Expo copiado!'); });
+        var cps = document.getElementById('copy-prompt-skills');
+        if (cps) cps.addEventListener('click', function () { copyText(document.getElementById('prompt-skills-text').textContent, 'Prompt completo de Agent Skills copiado!'); });
         document.getElementById('copy-prompt-1').addEventListener('click', function () { copyText(document.getElementById('prompt-1-text').textContent, 'Prompt 1 copiado!'); });
         document.getElementById('copy-prompt-2').addEventListener('click', function () { copyText(getDynamicPrompt2(), 'Prompt 2 copiado!'); });
         document.getElementById('copy-prompt-3').addEventListener('click', function () { copyText(document.getElementById('prompt-3-text').textContent, 'Prompt 3 copiado!'); });
